@@ -93,7 +93,7 @@ class InferenceEngine:
         self.frame_buffer.append(frame.copy())
         self.feature_buffer.append(feature)
         
-        # ✅ SINGLE INFERENCE BLOCK WITH TEMPORAL SMOOTHING
+        #  SINGLE INFERENCE BLOCK WITH TEMPORAL SMOOTHING
         if len(self.feature_buffer) >= 10 and len(self.feature_buffer) % 5 == 0:
             # Concatenate features: each is [1, 1280] → [T, 1280]
             features_tensor = torch.cat(list(self.feature_buffer), dim=0)
@@ -105,7 +105,7 @@ class InferenceEngine:
                 logits, _ = self.lstm(features_tensor, lengths)
                 score = torch.sigmoid(logits).item()
             
-            # ✅ TEMPORAL SMOOTHING: State machine to prevent "blinking" alerts
+            #  TEMPORAL SMOOTHING: State machine to prevent "blinking" alerts
             raw_alert = score > self.threshold
             
             if self.alert_state:  # Currently in ALERT state
@@ -128,7 +128,7 @@ class InferenceEngine:
             # Return raw score + SMOOTHED alert state
             return score, self.alert_state
         
-        # ✅ ALWAYS RETURN TUPLE (prevents unpacking errors in app.py)
+        #  ALWAYS RETURN TUPLE (prevents unpacking errors in app.py)
         return None, self.alert_state  # Preserve current state when no inference runs
     
     def get_attention_heatmap(self, frame):

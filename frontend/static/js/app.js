@@ -1,6 +1,4 @@
-// ========================================
 // SMARTWATCH AI - MAIN APPLICATION LOGIC
-// ========================================
 
 // Global variables
 let currentInputMode = "camera";
@@ -61,7 +59,7 @@ function initInputSelection() {
   });
 }
 
-// ===== CAMERA CONTROLS =====
+// CAMERA CONTROLS
 function initCameraControls() {
   const startBtn = document.getElementById("startCameraBtn");
   const stopBtn = document.getElementById("stopCameraBtn");
@@ -154,7 +152,7 @@ function initCameraControls() {
   });
 }
 
-// ===== THRESHOLD CONTROL =====
+//  THRESHOLD CONTROL
 function initThresholdControl() {
   const thresholdSlider = document.getElementById("thresholdSlider");
   const thresholdDisplay = document.getElementById("thresholdDisplay");
@@ -177,7 +175,7 @@ function initThresholdControl() {
   });
 }
 
-// ===== WEBSOCKET COMMUNICATION =====
+//  WEBSOCKET COMMUNICATION
 function initWebSocket() {
   // WebSocket connection is handled in websocket.js
 }
@@ -233,7 +231,7 @@ function handleServerMessage(data) {
   }
 }
 
-// ===== VIDEO RENDERING =====
+//  VIDEO RENDERING
 function drawFrame(frameData) {
   if (!frameData || !ctx || !canvas) return;
 
@@ -254,7 +252,7 @@ function drawFrame(frameData) {
   img.src = `data:image/jpeg;base64,${frameData}`;
 }
 
-// ===== SCORE & STATUS UPDATES =====
+//  SCORE & STATUS UPDATES
 function updateScore(score, isAlert) {
   const scoreValue = document.getElementById("scoreValue");
   const statusBadge = document.getElementById("detectionStatus");
@@ -296,7 +294,7 @@ function saveAlertClip() {
   }
 }
 
-// ===== TIMELINE UPDATES =====
+//  TIMELINE UPDATES
 function addToTimeline(data) {
   const timeline = document.getElementById("alertsTimeline");
   const emptyState = timeline.querySelector(".empty-state");
@@ -328,7 +326,7 @@ function addToTimeline(data) {
   }
 }
 
-// ===== STATUS UPDATES =====
+//  STATUS UPDATES
 function updateStatus(status, text) {
   const statusDot = document.getElementById("statusDot");
   const statusText = document.getElementById("statusText");
@@ -346,7 +344,7 @@ function updateCameraMotionStatus(isMotion) {
   // Optional: Show camera motion indicator
 }
 
-// ===== FPS COUNTER =====
+//  FPS COUNTER
 function updateFPS() {
   const fpsElement = document.getElementById("fpsValue");
   if (fpsElement) {
@@ -355,7 +353,7 @@ function updateFPS() {
   }
 }
 
-// ===== NOTIFICATIONS =====
+//  NOTIFICATIONS
 function showNotification(message, type = "info") {
   // Create notification element
   const notification = document.createElement("div");
@@ -388,7 +386,7 @@ function getNotificationIcon(type) {
   return icons[type] || "fa-info-circle";
 }
 
-// ===== CAMERA TYPE CHANGE =====
+//  CAMERA TYPE CHANGE
 document.getElementById("cameraType")?.addEventListener("change", (e) => {
   const streamUrlGroup = document.getElementById("streamUrlGroup");
   const streamUrlInput = document.getElementById("streamUrl");
