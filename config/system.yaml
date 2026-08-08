@@ -10,5 +10,5 @@ inference:
   fps: 15
   threshold: 0.6
   window_size: 30
-  temporal_trigger_frames: 1
-  temporal_clear_frames: 3
+  # temporal_trigger_frames: 1
+  # temporal_clear_frames: 3

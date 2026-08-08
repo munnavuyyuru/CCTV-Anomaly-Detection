@@ -37,7 +37,7 @@ class AlertSystem:
         # Email config
         self.alert_recipient = os.getenv("EMAIL_RECIPIENT", "security-team@yourorg.com")
         
-        # ✅ EVENT-BASED ALERTING STATE
+        # EVENT-BASED ALERTING STATE
         self.alert_event_active = False  # True = currently in an anomaly event
         self.normal_frame_count = 0  # Count consecutive normal frames to reset event
         self.required_normal_frames = 10  # Need ~10 normal frames to reset event (~2s at 5 FPS)
@@ -55,7 +55,7 @@ class AlertSystem:
     def can_trigger_alert(self):
         """
         Fallback cooldown check (used only for legacy compatibility)
-        ✅ Prefer should_start_new_alert_event() for event-based logic
+        Prefer should_start_new_alert_event() for event-based logic
         """
         current_time = time.time()
         if current_time - self.last_alert_time > self.alert_cooldown:
@@ -65,7 +65,7 @@ class AlertSystem:
 
     def should_start_new_alert_event(self, score: float, threshold: float) -> bool:
         """
-        ✅ EVENT-BASED ALERTING: Returns True ONLY for NEW anomaly events
+        EVENT-BASED ALERTING: Returns True ONLY for NEW anomaly events
         
         Logic:
         - If score > threshold AND not already in event → START NEW EVENT → return True
@@ -80,7 +80,7 @@ class AlertSystem:
         is_anomaly = score > threshold
         
         if is_anomaly and not self.alert_event_active:
-            # ✅ NEW anomaly event starting - trigger alert
+            # New anomaly event starting - trigger alert
             self.alert_event_active = True
             self.normal_frame_count = 0
             return True
@@ -89,7 +89,7 @@ class AlertSystem:
             # Count consecutive normal frames to end the event
             self.normal_frame_count += 1
             if self.normal_frame_count >= self.required_normal_frames:
-                # ✅ Event ended - ready for next anomaly
+                #  Event ended - ready for next anomaly
                 self.alert_event_active = False
                 self.normal_frame_count = 0
             return False  # Don't trigger alert while resetting

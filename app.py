@@ -195,8 +195,9 @@ async def upload_video(file: UploadFile = File(...)):
                     "time": datetime.now().strftime("%H:%M:%S"), 
                     "score": float(score)
                 })
+                print(f"📊 Upload Score: {score:.4f} | Threshold: {inference_engine.threshold} | Alert: {is_alert}")
             
-            # ✅ EVENT-BASED ALERTING: One clip per anomaly event
+            # EVENT-BASED ALERTING: One clip per anomaly event
             if score is not None and alert_system.should_start_new_alert_event(
                 score, inference_engine.threshold
             ):
@@ -348,7 +349,7 @@ async def websocket_detection(websocket: WebSocket):
                             "score_history": list(score_history) + list(upload_score_history)[-10:]
                         }
                         
-                        # ✅ EVENT-BASED ALERTING: One clip per anomaly event
+                        # EVENT-BASED ALERTING: One clip per anomaly event
                         if (is_alert and not is_camera_motion and 
                             alert_system.should_start_new_alert_event(
                                 score, inference_engine.threshold
